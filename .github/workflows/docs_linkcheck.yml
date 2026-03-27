@@ -1,0 +1,39 @@
+name: Docs linkcheck
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-24.04
+    # Only run on schedule from the main Django repository.
+    if: github.event_name != 'schedule' || github.repository == 'django/django'
+    defaults:
+      run:
+        working-directory: docs
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: 'pip'
+          cache-dependency-path: 'docs/requirements.txt'
+      - run: python -m pip install -r requirements.txt
+      - name: Linkcheck
+        run: SPHINXOPTS="-q" make linkcheck
+      - name: Upload linkcheck report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linkcheck-report
+          path: docs/_build/linkcheck/output.*
