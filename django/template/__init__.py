@@ -49,10 +49,10 @@ engines = EngineHandler()
 # Django Template Language
 
 # Public exceptions
-from .exceptions import TemplateDoesNotExist, TemplateSyntaxError  # isort:skip
+from .exceptions import TemplateDoesNotExist, TemplateSyntaxError  # NOQA isort:skip
 
 # Template parts
-from .base import (  # isort:skip
+from .base import (  # NOQA isort:skip
     Node,
     NodeList,
     Origin,
@@ -63,13 +63,13 @@ from .base import (  # isort:skip
 )
 
 # Context
-from .context import Context, ContextPopException, RequestContext  # isort:skip
+from .context import Context, ContextPopException, RequestContext  # NOQA isort:skip
 
 # Library management
-from .library import Library  # isort:skip
+from .library import Library  # NOQA isort:skip
 
 # Import the .autoreload module to trigger the registrations of signals.
-from . import autoreload  # isort:skip
+from . import autoreload  # NOQA isort:skip
 
 __all__ = (
     "Context",
